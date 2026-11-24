@@ -25,10 +25,10 @@
     --fonte-titulo: "Noto Serif", Georgia, "Times New Roman", serif;
     --fonte-texto: "Noto Sans", "Segoe UI", Arial, sans-serif;
 
-    --raio-grande: 20px;
-    --raio-medio: 14px;
+    --raio-grande: 16px;
+    --raio-medio: 10px;
     --raio-pilula: 999px;
-    --sombra-suave: 0 6px 20px rgba(58, 48, 48, 0.07);
+    --sombra-suave: 0 3px 14px rgba(58, 48, 48, 0.07);
     --sombra-forte: 0 14px 32px rgba(58, 48, 48, 0.13);
 
     --transicao: 0.25s ease;
@@ -97,9 +97,10 @@ hr {
    colocamos uma animação para o conteúdo aparecer subindo ao abrir. */
 .conteudo-principal {
     max-width: 1212px;
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: 4rem;
+    padding-left: clamp(16px, 3vw, 32px);
+    padding-right: clamp(16px, 3vw, 32px);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: 3rem;
     animation: surgir 0.6s ease both;
 }
 
@@ -132,8 +133,8 @@ hr {
 
 .navbar-libris .container-fluid {
     max-width: 1212px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: clamp(16px, 3vw, 32px);
+    padding-right: clamp(16px, 3vw, 32px);
 }
 
 .navbar-libris .navbar-brand {
@@ -234,9 +235,9 @@ hr {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 370px;
-    margin-bottom: 3.5rem;
-    padding: 3rem 2rem;
+    min-height: 340px;
+    margin-bottom: 2.5rem;
+    padding: 2.5rem 1.5rem;
     border-radius: var(--raio-grande);
     overflow: hidden;
     text-align: center;
@@ -265,7 +266,7 @@ hr {
 
 .hero-libris::before {
     left: 0;
-    width: 352px;
+    width: min(30%, 352px);
     background-image: url("/img/hero-esquerda.webp");
     background-position: left bottom;
     -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent 100%);
@@ -274,7 +275,7 @@ hr {
 
 .hero-libris::after {
     right: 0;
-    width: 280px;
+    width: min(24%, 280px);
     background-image: url("/img/hero-direita.webp");
     background-position: right bottom;
     -webkit-mask-image: linear-gradient(270deg, #000 80%, transparent 100%);
@@ -369,10 +370,10 @@ hr {
    inteira, sem cortar nem esticar (object-fit: contain), sobre um
    fundo bege. Antes esse estilo estava escrito direto no HTML. */
 .capa-livro {
-    height: 260px;
+    height: clamp(220px, 24vw, 300px);
     width: 100%;
     object-fit: contain;
-    padding: 14px;
+    padding: 16px;
     background-color: var(--cor-areia-clara);
     transition: transform 0.4s ease;
 }
@@ -383,7 +384,7 @@ hr {
 }
 
 .card-body {
-    padding: 1.4rem;
+    padding: 1.25rem;
 }
 
 .card-title {
@@ -415,13 +416,20 @@ hr {
     background-color: var(--cor-card);
     border: 1px solid var(--cor-borda);
     border-radius: var(--raio-grande);
-    padding: 2rem 1.25rem;
+    padding: 1.5rem;
     margin: 0 0 1.5rem;
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
     box-shadow: var(--sombra-suave);
 }
 
 .livro-detalhe img {
-    width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin: 0 auto;
     border-radius: var(--raio-medio) !important;
     box-shadow: var(--sombra-forte) !important;
     transition: transform var(--transicao);
@@ -522,7 +530,7 @@ hr {
     border: 1px solid var(--cor-borda);
     border-radius: var(--raio-grande) !important;
     box-shadow: var(--sombra-suave) !important;
-    padding: 2.5rem 2rem !important;
+    padding: clamp(1.25rem, 3vw, 2rem) !important;
     margin-left: auto !important;
     margin-right: auto !important;
 }
@@ -710,11 +718,11 @@ form > label {
    segunda (1fr = o resto do espaço) para o texto. */
 .faixa-sentimentos {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
     align-items: center;
     gap: 1.5rem;
-    margin-top: 3.5rem;
-    padding: 2.25rem 2rem;
+    margin-top: 2.5rem;
+    padding: 1.75rem 2rem;
     border-radius: var(--raio-grande);
     background-color: var(--cor-areia-clara);
 }
@@ -778,8 +786,8 @@ form > label {
 
 /* Em notebooks: as ilustrações do banner ficam menores. */
 @media (max-width: 1199.98px) {
-    .hero-libris::before { width: 280px; opacity: 0.75; }
-    .hero-libris::after  { width: 220px; opacity: 0.75; }
+    .hero-libris::before { width: min(28%, 280px); opacity: 0.75; }
+    .hero-libris::after  { width: min(22%, 220px); opacity: 0.75; }
 }
 
 /* Em tablets: o menu vira o botão "hambúrguer" e, ao abrir, aparece
@@ -802,8 +810,8 @@ form > label {
         margin: 0.4rem 0 0.2rem 0.4rem;
     }
 
-    .hero-libris::before { width: 220px; opacity: 0.45; }
-    .hero-libris::after  { width: 170px; opacity: 0.45; }
+    .hero-libris::before { width: min(28%, 220px); opacity: 0.45; }
+    .hero-libris::after  { width: min(22%, 170px); opacity: 0.45; }
 }
 
 /* Em celulares: as ilustrações do banner ficam bem clarinhas para não
@@ -815,13 +823,13 @@ form > label {
     }
 
     .hero-libris {
-        min-height: 320px;
+        min-height: 290px;
         padding: 2.5rem 1.25rem;
         margin-bottom: 2.5rem;
     }
 
-    .hero-libris::before { width: 150px; opacity: 0.3; }
-    .hero-libris::after  { width: 120px; opacity: 0.3; }
+    .hero-libris::before { width: min(30%, 150px); opacity: 0.3; }
+    .hero-libris::after  { width: min(25%, 120px); opacity: 0.3; }
 
     .cabecalho-secao {
         flex-direction: column;
@@ -889,5 +897,54 @@ form > label {
     .navbar-libris .navbar-brand:hover img,
     .navbar-libris .nav-link.nav-destaque:hover {
         transform: none;
+    }
+}
+
+
+/* ---------- 17. ALINHAMENTO E PROPORÇÕES ---------- */
+#biblioteca {
+    scroll-margin-top: 100px;
+}
+
+.titulo-avaliacoes {
+    text-align: center;
+    margin: 1.25rem auto 1.5rem;
+}
+
+.lista-livros .card-title,
+.livro-detalhe,
+.card-avaliacao {
+    overflow-wrap: anywhere;
+}
+
+/* O card de login/cadastro usa a grade do Bootstrap; em telas pequenas,
+   mantemos os mesmos recuos do restante do conteúdo. */
+.row > .cartao-form {
+    width: min(calc(100% - var(--bs-gutter-x)), 520px);
+}
+
+/* Compensa a margem negativa da grade nos detalhes do livro. */
+.livro-detalhe > * {
+    min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+    .livro-detalhe > * + * {
+        margin-top: 1.25rem;
+    }
+
+    .livro-detalhe img {
+        max-height: 320px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-libris h1 {
+        font-size: clamp(1.8rem, 8vw, 2.2rem);
+    }
+
+    .lista-livros {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1rem;
     }
 }
